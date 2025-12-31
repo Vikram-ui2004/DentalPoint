@@ -1,0 +1,157 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:wght@600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+   */
+  :root {
+    /* Light Theme: Dark Blue text on a bluish background */
+    --background: 220 15% 97%; /* Very light bluish-gray */
+    --foreground: 220 30% 15%; /* Dark Blue */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    --primary: 220 30% 15%; /* Dark Blue */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    --secondary: 200 80% 60%; /* Sky Blue */
+    --secondary-foreground: 220 30% 15%;
+
+    --muted: 220 15% 95%; /* Off-white */
+    --muted-foreground: 220 10% 40%; /* Grayish blue */
+
+    --accent: 220 15% 95%;
+    --accent-foreground: 220 30% 15%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 220 30% 15%;
+
+    --radius: 0.6rem;
+
+    --teal: 200 80% 60%; /* Sky Blue */
+    --luxury: 220 30% 15%; /* Dark Blue */
+    --lavender: 220 15% 95%; /* Off-white */
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 30% 15%;
+    --sidebar-primary: 220 30% 15%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 95%;
+    --sidebar-accent-foreground: 220 30% 15%;
+    --sidebar-border: 220 15% 90%;
+    --sidebar-ring: 200 80% 60%;
+  }
+
+  .dark {
+    /* Dark Theme: Sky Blue text on a Dark Blue background */
+    --background: 220 30% 10%; /* Dark Blue */
+    --foreground: 200 80% 60%; /* Sky Blue */
+
+    --card: 220 30% 12%;
+    --card-foreground: 200 80% 60%;
+
+    --popover: 220 30% 12%;
+    --popover-foreground: 200 80% 60%;
+
+    --primary: 200 80% 60%; /* Sky Blue */
+    --primary-foreground: 220 30% 15%; /* Dark Blue */
+
+    --secondary: 220 25% 20%; /* Muted dark blue */
+    --secondary-foreground: 200 80% 60%;
+
+    --muted: 220 25% 18%; /* Muted dark blue */
+    --muted-foreground: 220 10% 70%; /* Grayish blue */
+
+    --accent: 220 25% 20%;
+    --accent-foreground: 200 80% 60%;
+
+    --destructive: 0 62% 35%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 25% 25%;
+    --input: 220 25% 25%;
+    --ring: 200 80% 60%;
+    --sidebar-background: 220 30% 12%;
+    --sidebar-foreground: 200 80% 60%;
+    --sidebar-primary: 200 80% 60%;
+    --sidebar-primary-foreground: 220 30% 15%;
+    --sidebar-accent: 220 25% 20%;
+    --sidebar-accent-foreground: 200 80% 60%;
+    --sidebar-border: 220 25% 25%;
+    --sidebar-ring: 200 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Lato", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, .font-serif {
+    font-family: "Lora", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  }
+
+  /* Decorative motion */
+  .float-up {
+    animation: floatUp 6s ease-in-out infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .sparkle {
+    animation: sparkle 2.6s linear infinite;
+  }
+  @keyframes sparkle {
+    0% { opacity: 0.6; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1.03); }
+    100% { opacity: 0.6; transform: scale(0.98); }
+  }
+
+  .card-raise {
+    transition: transform 280ms cubic-bezier(.2,.9,.3,1), box-shadow 280ms;
+  }
+  .card-raise:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 12px 30px rgba(16,24,40,0.08); }
+
+  .cta-gradient {
+    background-image: linear-gradient(90deg, hsl(var(--luxury)) 0%, hsl(var(--teal)) 100%);
+  }
+
+  .marquee {
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee > div {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 12s linear infinite;
+  }
+  @keyframes marquee { 0% { transform: translateX(0%);} 100% { transform: translateX(-50%);} }
+
+  /* subtle wave vector */
+  .wave { opacity: .45; filter: blur(6px); }
+}
